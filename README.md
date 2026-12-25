@@ -1,23 +1,20 @@
-# GameOfLife
+# Programming Challenges
 
-Conway's Game of Life in the browser. Plain HTML, CSS and JavaScript, no dependencies or build step.
+Programming challenges you can play in the browser. Plain HTML, CSS and JavaScript, no dependencies or build step.
 
-## Run
+- **Game of Life**: unbounded, walled or wrapping board; size, speed, rule (e.g. `B36/S23`) and random density
+- **N-Queens**: board size 1–20, animated backtracking, solution count (up to 14) and manual play
 
-Open `index.html` in a browser.
+Settings are remembered in the browser. Open `index.html` to run it.
 
-## Features
+## Add a challenge
 
-- Play, pause and single step, with adjustable speed and zoom
-- Draw or erase cells with mouse or touch
-- Preset patterns and random fill
-- Unbounded board (only live cells are stored)
+1. Put the logic, with no DOM code, in `js/core/<name>.js` and test it in `test/`.
+2. In `js/challenges/<name>.js`, call `Challenges.register({ id, title, description, settings, mount })`.
+   `mount({ board, controls, status, config })` draws the challenge and returns a cleanup function.
+3. Add both scripts to `index.html`.
 
-## Rules
-
-- A live cell with 2 or 3 live neighbours survives.
-- A dead cell with exactly 3 live neighbours becomes alive.
-- Every other cell is dead in the next generation.
+The settings form and navigation are generated automatically.
 
 ## Tests
 
